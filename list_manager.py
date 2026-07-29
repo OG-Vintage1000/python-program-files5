@@ -1,65 +1,61 @@
-# Note: This is an incomplete listmanager file
-new_list = []
-running = True
+new_task = []
 
-def menu():
-    print("List editor - Choose an option:\n" \
-    "1. Add a number to the list\n" \
-    "2. Remove a number from the list\n" \
-    "3. Display your current list\n" \
-    "4. Quit")
+def addon():
 
-def add_num():
-    num = int(input("Give me a number: "))
-    new_list.append(num)
-    print(f"The updated list is {new_list}.")
+    while True:
+        # must establish string input to exit first
+        inside = (input("Enter an integer value or type 'exit' to quit: "))
 
-def rem_num():
-    index = int(input("Choose an index to remove a value: "))
-    new_list.pop(index)
-    print(f"The updated list is {new_list}.")
+        if inside.lower() == "exit":
+            break
+
+        try:
+            item = int(inside)
+            # here, need input as integer; gives exception if char, string, or float
+            new_task.append(item)
+        except ValueError:
+            print("Invalid input. Please try again.")
+
+    print(new_task)
+    print()
+
+def remove():
+    print(new_task)
+    try:
+        num = int(input("Choose an index to remove: "))
+        new_task.pop(num)
+        print(new_task)
+    except IndexError:
+        print("Error: List index does not exist. Please try again.")
+
+    print()
 
 def display():
-    if not new_list:
-        print("No values in list.")
-        return
+    print(new_task)
+    print()
 
-    print("Current list contents: ")
-    for item in new_list:
-        print(f"Here is the current list: {item}")
+def manager():
 
-def exit():
-    # nonlocal running            # Won't work at this level, nonlocal is not in nested function here
-    print("Leaving menu")
-    running = False
+    while True:
+        print("Select from the following options: \n"
+              "(A) Add an integer\n"
+              "(R) Remove a number\n"
+              "(D) Display the list\n"
+              "(Q) Quit\n")
 
-def list_choices():
-    running = True
-    while running:
-        # Show menu here
-        menu()
-        # Add contents to a given list
-        add_num()
-        # Remove contents from a given list
-        rem_num()
-        # Display contents of a list
-        display()
-        # Quit
-        exit()
-
-        choice = int(input("Select an option from the menu: "))
-        if choice == 1:
-            add_num()
-        elif choice == 2:
-            rem_num()
-        elif choice == 3:
-            display()
-        elif choice == 4:
-            exit()
+        choice = input("Please enter your choice (A/R/D/Q): ")
+        if choice == "A":
+            addon()                         # executes this append function
+        elif choice == "R":
+            remove()                        # executes this delete function
+        elif choice == "D":
+            display()                       # executes this listing function
+        elif choice == "Q":
+            print("Quitting...")            # quits this function
+            break
         else:
-            print("Invalid choice. Please try again.")
+            print("Invalid input. Please try again.")
 
-if __name__ == "__main__":        
-    menu()
+manager()
 
 
